@@ -1,7 +1,13 @@
+@font-face {
+  font-family: 'Whitney';
+  font-weight: 400;
+  src: url(./fonts/whitney/whitney-book.otf) format("opentype");
+}
+
 /* Base styles */
 body {
   background: #EEEEEE;
-  font: 12px "Times New Roman", Times, serif;
+  font: 12px "Whitney", "Times New Roman", Times, serif;
   line-height: 1.4;
   margin: 40px 0;
   color: #000;
@@ -82,7 +88,9 @@ a:hover {
 
 /* Common content elements */
 .blockHeader {
-  margin-bottom: 2px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
 }
 
 .title {

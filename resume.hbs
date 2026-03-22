@@ -27,7 +27,9 @@
   <div class='basicsBlock'>
     <div class='contactBlock'>
       {{#location}}
-        {{#if address}}{{address}}{{/if}}{{#if city}}{{#if address}} • {{/if}}{{city}}{{/if}}{{#if region}}{{#if city}}, {{/if}}{{region}}{{/if}} {{#if postalCode}}{{postalCode}}{{/if}}
+        {{#if address}}{{address}}{{/if}}
+        {{#if city}}{{#if address}} • {{/if}}{{city}}{{/if}}, {{#if countryCode}}{{countryCode}}{{/if}}
+        {{#if region}}{{#if city}}, {{/if}}{{region}}{{/if}} {{#if postalCode}}{{postalCode}}{{/if}}
       {{/location}}
       {{#if phone}}
       <span class='divider'>•</span>
@@ -76,7 +78,19 @@
 			<div class="jobBlock">
 	      <div class='blockHeader'>
 	        <span class='title'>
-	          {{#if position}}{{#if url}}<a href='{{url}}'>{{position}} - <em>{{name}}</em>{{#if location}}, {{location}}{{/if}}</a>{{else}}{{position}} - <em>{{name}}</em>{{#if location}}, {{location}}{{/if}}{{/if}}{{/if}}
+	          {{#if position}}
+              {{#if url}}
+              <a href='{{url}}'>{{position}} - <em>{{name}} {{#if description}}({{description}}){{/if}}</em>{{#if location}}, {{location}}{{/if}}</a>
+              {{else}}
+                <span>{{position}}</span>
+                <div>
+                  <span>
+                    <em>{{name}} {{#if description}}({{description}}){{/if}}</em>
+                    {{#if location}}<span>, {{location}}</span>{{/if}}
+                  </span>
+                </div>
+              {{/if}}
+            {{/if}}
 	        </span>
 	        {{#if startDate}}
 	        <span class='date'>
@@ -117,7 +131,7 @@
       <div class='projectBlock'>
         <div class='blockHeader'>
           <span class='title'>
-            {{#if url}}<a href='{{url}}'><span class='normal-weight'>{{name}} <em>({{url}})</em></span></a>{{else}}{{name}}{{/if}}
+            {{#if url}}<a href='{{url}}'><span>{{name}} <em>({{url}})</em></span></a>{{else}}{{name}}{{/if}}
           </span>
           {{#if startDate}}
           <span class='date'>
@@ -154,10 +168,13 @@
         <div class='blockHeader'>
           <span class='title'>
             {{#if institution}}{{#if url}}<a href='{{url}}'>{{institution}}{{#if location}}, {{location}}{{/if}}</a>{{else}}{{institution}}{{#if location}}, {{location}}{{/if}}{{/if}}{{/if}}
-            {{#if startDate}}<span class='date'>{{startDate}} &mdash; {{#if endDate}}{{endDate}}{{else}}Present{{/if}}</span>{{/if}}
+            {{#if startDate}}
           </span>
-          {{#if studyType}}<div class='degree'><em>{{studyType}}{{#if area}} ({{area}}){{/if}}</em></div>{{/if}}
+          <span class='date'>{{startDate}} &mdash; {{#if endDate}}{{endDate}}{{else}}Present{{/if}}</span>{{/if}}
         </div>
+        {{#if studyType}}
+          <div class='degree'><em>{{studyType}}{{#if area}} ({{area}}){{/if}}</em></div>
+        {{/if}}
         {{#if gpa}}
         <div class='gpa'>
           <strong>GPA:</strong> {{gpa}}{{#if gpaMax}}/{{gpaMax}}{{/if}}{{#if summary}} ({{summary}}){{/if}}
