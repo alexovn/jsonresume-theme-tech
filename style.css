@@ -1,13 +1,7 @@
-@font-face {
-  font-family: 'Whitney';
-  font-weight: 400;
-  src: url(./fonts/whitney/whitney-book.otf) format("opentype");
-}
-
 /* Base styles */
 body {
   background: #EEEEEE;
-  font: 12px "Whitney", "Times New Roman", Times, serif;
+  font: 12px "Noto Sans", "Times New Roman", Times, serif;
   line-height: 1.4;
   margin: 40px 0;
   color: #000;
